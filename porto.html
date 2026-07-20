@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Susilo Ramadhan</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#F4F7F9;
+    --surface:#FFFFFF;
+    --text:#19222D;
+    --muted:#5B6B7C;
+    --accent:#00B5A0;
+    --accent-2:#6C5CE7;
+    --border:rgba(20,30,45,.09);
+    --shadow:0 14px 34px rgba(19,34,54,.08);
+    --radius:18px;
+}
+
+body.dark{
+    --bg:#080D17;
+    --surface:#111A2B;
+    --text:#E8EDF5;
+    --muted:#8695AA;
+    --accent:#2BE0C7;
+    --accent-2:#8B7BFF;
+    --border:rgba(255,255,255,.08);
+    --shadow:0 14px 34px rgba(0,0,0,.35);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    transition:background .4s ease, color .4s ease;
+    overflow-x:hidden;
+}
+
+@media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+}
+
+::selection{
+    background:var(--accent);
+    color:#08121a;
+}
+
+a{ color:inherit; }
+
+.eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    letter-spacing:.02em;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+}
+
+.eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--accent);
+    display:inline-block;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+    background:color-mix(in srgb, var(--surface) 82%, transparent);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    z-index:1000;
+}
+
+.logo{
+    font-family:'JetBrains Mono',monospace;
+    font-size:17px;
+    font-weight:500;
+    color:var(--text);
+}
+
+.logo span{
+    color:var(--accent);
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:38px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--muted);
+    position:relative;
+    padding-bottom:4px;
+    transition:color .25s ease;
+}
+
+nav ul li a::before{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:0%;
+    height:2px;
+    background:var(--accent);
+    transition:width .25s ease;
+}
+
+nav ul li a:hover{
+    color:var(--text);
+}
+
+nav ul li a:hover::before{
+    width:100%;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:22px;
+}
+
+.toggle{
+    cursor:pointer;
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+    transition:.25s ease;
+}
+
+.toggle:hover{
+    border-color:var(--accent);
+}
+
+.burger{
+    display:none;
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    cursor:pointer;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+}
+
+.burger span{
+    width:16px;
+    height:2px;
+    background:var(--text);
+    display:block;
+    transition:.25s ease;
+}
+
+.mobile-menu{
+    position:fixed;
+    top:70px;
+    right:20px;
+    left:20px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:14px;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    z-index:999;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(-10px);
+    transition:.25s ease;
+}
+
+.mobile-menu.open{
+    opacity:1;
+    pointer-events:auto;
+    transform:translateY(0);
+}
+
+.mobile-menu a{
+    text-decoration:none;
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    color:var(--text);
+    padding:12px 10px;
+    border-radius:10px;
+}
+
+.mobile-menu a:active{
+    background:var(--bg);
+}
+
+/* HERO */
+
+.hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:140px 20px 60px;
+    overflow:hidden;
+}
+
+#netCanvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+    opacity:.55;
+}
+
+.hero-content{
+    position:relative;
+    z-index:1;
+}
+
+.hero-frame{
+    width:172px;
+    height:172px;
+    border-radius:26px;
+    padding:5px;
+    margin:0 auto 30px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+}
+
+.hero img{
+    width:100%;
+    height:100%;
+    border-radius:22px;
+    object-fit:cover;
+    display:block;
+    background:var(--surface);
+}
+
+.hero h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(32px,5.5vw,58px);
+    letter-spacing:-.01em;
+}
+
+.hero .role{
+    margin-top:16px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:clamp(14px,2vw,17px);
+    color:var(--accent);
+}
+
+.hero .role .sep{
+    color:var(--muted);
+    margin:0 10px;
+}
+
+.hero .tagline{
+    margin-top:18px;
+    max-width:520px;
+    color:var(--muted);
+    font-size:16.5px;
+    line-height:1.7;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.hero-actions{
+    margin-top:32px;
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13.5px;
+    text-decoration:none;
+    padding:13px 24px;
+    border-radius:12px;
+    font-weight:500;
+    transition:.25s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+}
+
+.btn-primary{
+    background:var(--accent);
+    color:#08131c;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 24px rgba(0,181,160,.25);
+}
+
+.btn-ghost{
+    border:1px solid var(--border);
+    color:var(--text);
+}
+
+.btn-ghost:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+}
+
+.scroll-cue{
+    position:absolute;
+    bottom:34px;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--muted);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    z-index:1;
+}
+
+.scroll-cue::after{
+    content:"";
+    width:1px;
+    height:34px;
+    background:linear-gradient(var(--accent),transparent);
+    animation:scrollDown 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollDown{
+    0%{opacity:0; transform:translateY(-6px);}
+    50%{opacity:1;}
+    100%{opacity:0; transform:translateY(10px);}
+}
+
+/* SECTION */
+
+section{
+    max-width:1080px;
+    margin:auto;
+    padding:110px 30px;
+}
+
+.title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:clamp(28px,3.6vw,42px);
+    margin-bottom:44px;
+    letter-spacing:-.01em;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+}
+
+.about p{
+    font-size:17.5px;
+    line-height:1.85;
+    color:var(--muted);
+    margin-bottom:20px;
+    text-align: justify;
+}
+
+.about p strong{
+    color:var(--text);
+    font-weight:600;
+}
+
+/* SKILL */
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:36px;
+}
+
+.skill{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    padding:11px 20px;
+    border-radius:10px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--muted);
+    transition:.25s ease;
+}
+
+.skill:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+    transform:translateY(-3px);
+}
+
+/* PROJECT */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:24px;
+}
+
+.card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:30px;
+    box-shadow:var(--shadow);
+    transition:.3s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    height:3px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .35s ease;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:transparent;
+}
+
+.card:hover::before{
+    transform:scaleX(1);
+}
+
+.card .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--accent);
+    display:block;
+    margin-bottom:14px;
+}
+
+.card h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:21px;
+    font-weight:600;
+    margin-bottom:14px;
+}
+
+.card p{
+    line-height:1.75;
+    color:var(--muted);
+    font-size:15.5px;
+    text-align: justify;
+}
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+}
+
+.contact .title{
+    margin-bottom:16px;
+}
+
+.contact .sub{
+    color:var(--muted);
+    max-width:440px;
+    margin:0 auto 46px;
+    font-size:16px;
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+}
+
+.contact-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:26px 20px;
+    transition:.25s ease;
+}
+
+.contact-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-4px);
+}
+
+.contact-card .ico{
+    font-size:22px;
+    margin-bottom:14px;
+}
+
+.contact-card .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--accent);
+    letter-spacing:.04em;
+    margin-bottom:8px;
+    display:block;
+}
+
+.contact-card .value{
+    font-size:14.5px;
+    word-break:break-word;
+}
+
+footer{
+    text-align:center;
+    padding:34px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--muted);
+    border-top:1px solid var(--border);
+}
+
+/* ANIMATION */
+
+.hidden{
+    opacity:0;
+    transform:translateY(40px);
+    transition:.8s cubic-bezier(.2,.7,.2,1);
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* FOCUS */
+
+a:focus-visible, .toggle:focus-visible, .burger:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:6px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    nav{ padding:16px 6%; }
+
+    nav ul{ display:none; }
+
+    .burger{ display:flex; }
+
+    section{ padding:80px 24px; }
+
+    .hero{ padding-top:120px; }
+
+    .contact-grid{ grid-template-columns:1fr; }
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+
+<div class="logo">Susilo<span>.dev</span></div>
+
+<ul>
+<li><a href="#about">Tentang</a></li>
+<li><a href="#project">Project</a></li>
+<li><a href="#contact">Kontak</a></li>
+</ul>
+
+<div class="nav-right">
+<div class="toggle" role="button" aria-label="Ganti tema gelap/terang" tabindex="0">🌙</div>
+<div class="burger" role="button" aria-label="Buka menu" tabindex="0"><span></span><span></span><span></span></div>
+</div>
+
+</nav>
+
+<div class="mobile-menu">
+<a href="#about">Tentang</a>
+<a href="#project">Project</a>
+<a href="#contact">Kontak</a>
+</div>
+
+
+<section class="hero">
+
+<canvas id="netCanvas"></canvas>
+
+<div class="hero-content">
+
+<div class="hero-frame">
+<img src="porto.jpeg" alt="Foto Muhammad Susilo Ramadhan">
+</div>
+
+<h1>Muhammad Susilo Ramadhan</h1>
+
+<p class="role">Teknik Komputer &amp; Jaringan<span class="sep">/</span>IT Developer</p>
+
+<p class="tagline">
+Membangun sistem, jaringan, dan produk digital dari perangkat keras hingga
+antarmuka dengan rasa ingin tahu yang besar terhadap teknologi.
+</p>
+
+<div class="hero-actions">
+<a href="#project" class="btn btn-primary">Lihat Project</a>
+<a href="#contact" class="btn btn-ghost">Hubungi Saya</a>
+</div>
+
+</div>
+
+<div class="scroll-cue">SCROLL</div>
+
+</section>
+
+
+<section class="about hidden" id="about">
+<h2 class="title">Tentang Saya</h2>
+
+<div class="about-grid">
+
+<p>
+Saya merupakan lulusan Teknik Komputer dan Jaringan yang saat
+ini sedang menjalani perkuliahan, serta memiliki pengalaman sebagai
+Customer Service dan Admin Data Entry.
+</p>
+
+<p>
+Saya memiliki minat besar di bidang Web Development, Networking, dan Internet of Things, serta
+selalu berusaha mengembangkan kemampuan dalam dunia teknologi.
+</p>
+
+</div>
+
+<div class="skills">
+
+<div class="skill">Programming</div>
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">Python</div>
+<div class="skill">Flask</div>
+<div class="skill">Networking</div>
+<div class="skill">IoT</div>
+<div class="skill">Arduino</div>
+<div class="skill">Customer Service</div>
+<div class="skill">Data Entry</div>
+
+</div>
+
+</section>
+
+
+<section id="project" class="hidden">
+    <h2 class="title">Proyek Saya</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <span class="tag">PROJECT_01 · ARDUINO</span>
+            <h3>ATM Sampah</h3>
+
+            <p>
+                Sistem otomatis berbasis Arduino yang memungkinkan pengguna
+                menukarkan sampah dengan saldo digital. Dirancang untuk
+                meningkatkan kesadaran masyarakat dalam mengelola sampah
+                sekaligus memberikan nilai ekonomi.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">PROJECT_02 · ARDUINO</span>
+            <h3>Filter Air Kotor ke Air Bersih</h3>
+
+            <p>
+                Sistem berbasis Arduino yang mendeteksi kualitas air dan
+                melakukan proses penyaringan secara otomatis, sehingga air
+                kotor dapat menjadi lebih bersih dan layak digunakan.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="contact" class="contact hidden">
+<h2 class="title">Mari Terhubung</h2>
+<div class="contact-grid">
+
+<div class="contact-card">
+<div class="ico">📧</div>
+<span class="label">EMAIL</span>
+<div class="value">ndans1114@gmail.com</div>
+</div>
+
+<div class="contact-card">
+<div class="ico">📱</div>
+<span class="label">TELEPON</span>
+<div class="value">+62 895-4058-19354</div>
+</div>
+
+<div class="contact-card">
+<div class="ico">📍</div>
+<span class="label">LOKASI</span>
+<div class="value">Serang, Banten</div>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+Muhammad Susilo Ramadhan — All rights reserved
+</footer>
+
+<script>
+
+// DARK MODE
+
+const toggle=document.querySelector(".toggle");
+
+function toggleDark(){
+    document.body.classList.toggle("dark");
+    toggle.innerHTML=document.body.classList.contains("dark")?"☀":"🌙";
+}
+
+toggle.addEventListener("click",toggleDark);
+toggle.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggleDark(); } });
+
+// MOBILE MENU
+
+const burger=document.querySelector(".burger");
+const mobileMenu=document.querySelector(".mobile-menu");
+
+function toggleMenu(){
+    mobileMenu.classList.toggle("open");
+}
+
+burger.addEventListener("click",toggleMenu);
+burger.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggleMenu(); } });
+
+document.querySelectorAll(".mobile-menu a").forEach(a=>{
+    a.addEventListener("click",()=>mobileMenu.classList.remove("open"));
+});
+
+// SCROLL REVEAL
+
+const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+},{threshold:.15});
+
+document.querySelectorAll(".hidden").forEach(el=>observer.observe(el));
+
+// NETWORK CANVAS — signature hero animation
+// mewakili tema "Teknik Komputer & Jaringan": node-node yang saling terhubung
+
+(function(){
+    const canvas=document.getElementById("netCanvas");
+    const ctx=canvas.getContext("2d");
+    const hero=document.querySelector(".hero");
+    const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let w,h,nodes;
+
+    function resize(){
+        w=canvas.width=hero.offsetWidth;
+        h=canvas.height=hero.offsetHeight;
+        const count=Math.min(70,Math.max(28,Math.floor(w/28)));
+        nodes=Array.from({length:count},()=>({
+            x:Math.random()*w,
+            y:Math.random()*h,
+            vx:(Math.random()-.5)*.35,
+            vy:(Math.random()-.5)*.35
+        }));
+    }
+
+    function accentColor(){
+        return getComputedStyle(document.body).getPropertyValue("--accent").trim()||"#00B5A0";
+    }
+
+    function draw(){
+        ctx.clearRect(0,0,w,h);
+        const isDark=document.body.classList.contains("dark");
+        const dotColor=isDark?"rgba(43,224,199,.9)":"rgba(0,181,160,.85)";
+        const lineColor=isDark?"43,224,199":"0,181,160";
+
+        for(const n of nodes){
+            if(!reduceMotion){
+                n.x+=n.vx;
+                n.y+=n.vy;
+                if(n.x<0||n.x>w) n.vx*=-1;
+                if(n.y<0||n.y>h) n.vy*=-1;
+            }
+        }
+
+        for(let i=0;i<nodes.length;i++){
+            for(let j=i+1;j<nodes.length;j++){
+                const a=nodes[i], b=nodes[j];
+                const dx=a.x-b.x, dy=a.y-b.y;
+                const dist=Math.sqrt(dx*dx+dy*dy);
+                if(dist<130){
+                    ctx.strokeStyle=`rgba(${lineColor},${(1-dist/130)*.35})`;
+                    ctx.lineWidth=1;
+                    ctx.beginPath();
+                    ctx.moveTo(a.x,a.y);
+                    ctx.lineTo(b.x,b.y);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        for(const n of nodes){
+            ctx.fillStyle=dotColor;
+            ctx.beginPath();
+            ctx.arc(n.x,n.y,1.8,0,Math.PI*2);
+            ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize",resize);
+    resize();
+    draw();
+})();
+
+</script>
+
+</body>
+</html>
